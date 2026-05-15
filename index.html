@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edward Kipchumba | Portfolio</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <!-- SEO -->
+    <meta name="description" content="Edward Kipchumba Portfolio Website - Frontend Developer and AI Enthusiast">
+    <meta name="keywords" content="Frontend Developer, Web Developer, Portfolio, HTML, CSS, JavaScript">
+    <meta name="author" content="Edward Kipchumba">
+
+    <style>
+        :root {
+            --orange-red: #FF4500;
+            --dark-blue: #003366;
+            --white: #ffffff;
+            --light-gray: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 51, 102, 0.97);
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Pacifico', cursive;
+            color: var(--orange-red);
+            font-size: 1.7rem;
+            text-decoration: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange-red);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            background: url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&q=80&w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 100px 6%;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .hero-content {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+            max-width: 1100px;
+            flex-wrap: wrap;
+            z-index: 1;
+        }
+
+        .hero-content img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 6px solid var(--orange-red);
+            object-fit: cover;
+        }
+
+        .hero-text {
+            flex: 1;
+            color: white;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .hero-text p {
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: var(--orange-red);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            padding: 100px 6%;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: var(--dark-blue);
+            font-size: 2rem;
+        }
+
+        /* ABOUT */
+        .about {
+            background: linear-gradient(135deg, var(--dark-blue), #001f3f);
+            color: white;
+        }
+
+        .about h2 {
+            color: white;
+        }
+
+        .about p {
+            max-width: 800px;
+            line-height: 1.8;
+        }
+
+        /* PROJECTS */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--light-gray);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            background: var(--dark-blue);
+            color: white;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .project-card-content {
+            padding: 20px;
+        }
+
+        /* SKILLS */
+        .skills {
+            background: var(--dark-blue);
+            color: white;
+            text-align: center;
+        }
+
+        .skills h2 {
+            color: white;
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .skill-card {
+            border: 2px solid var(--orange-red);
+            padding: 15px 25px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            background: var(--orange-red);
+        }
+
+        /* CONTACT */
+        .contact-form {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--dark-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--orange-red);
+        }
+
+        /* SOCIAL LINKS */
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            background: var(--dark-blue);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .social-links a:hover {
+            background: var(--orange-red);
+            transform: translateY(-5px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* MOBILE */
+        @media(max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background: var(--dark-blue);
+                width: 220px;
+                padding: 20px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content img {
+                width: 220px;
+                height: 220px;
+            }
+        }
+
+        /* ANIMATION */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s ease;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="#" class="logo">Portfolio</a>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero fade-in" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <!-- Ensure eddie.jpg is in the same folder -->
+        <img src="eddie.jpg" alt="Edward Kipchumba">
+        <div class="hero-text">
+            <h1>Edward Kipchumba</h1>
+            <p>Frontend Developer & AI Enthusiast</p>
+            <a href="#projects" class="cta-btn">View My Work</a>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about fade-in" id="about">
+    <h2>About Me</h2>
+    <p>
+        I’m a passionate web developer focused on creating fast,
+        responsive, and visually engaging web applications.
+        I enjoy solving real-world problems using clean code,
+        modern UI design, and powerful frontend technologies.
+    </p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="fade-in">
+    <h2>Projects</h2>
+    <div class="project-grid">
+        <div class="project-card">
+            <img src="portfolio.jpg" alt="Project">
+            <div class="project-card-content">
+                <h3>Portfolio Website</h3>
+                <p>Responsive portfolio website built using HTML, CSS and JavaScript.</p>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop" alt="Project">
+            <div class="project-card-content">
+                <h3>Business Landing Page</h3>
+                <p>Modern responsive business website with mobile support.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills fade-in" id="skills">
+    <h2>Skills</h2>
+    <div class="skills-container">
+        <div class="skill-card">HTML</div>
+        <div class="skill-card">CSS</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">React</div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade-in">
+    <h2>Contact</h2>
+    <form class="contact-form">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" value="parshalil39@gmail.com" required>
+        <textarea id="message" placeholder="Write your message..." required></textarea>
+        <button type="button" class="submit-btn" onclick="sendWhatsApp()">Send on WhatsApp</button>
+    </form>
+
+    <div class="social-links">
+        <a href="https://github.com/parsha-dev" target="_blank">GitHub</a>
+        <a href="mailto:parshalil39@gmail.com">Email</a>
+        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Edward Kipchumba | Frontend Developer</p>
+    <p>Email: parshalil39@gmail.com</p>
+</footer>
+
+<script>
+/* MOBILE MENU */
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+/* WHATSAPP FORM */
+function sendWhatsApp() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (name === "" || email === "" || message === "") {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    const phone = "254757083211";
+    const text = `Name: ${name}\nEmail: ${email}\nMessage: ${message}`;
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+    window.open(url, "_blank");
+}
+
+/* SCROLL ANIMATION */
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
